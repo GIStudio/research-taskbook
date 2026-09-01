@@ -43,8 +43,24 @@ skills/research-taskbook/
 ├── SKILL.md                        # 工作流：澄清→形态判定→拆解→红线→输出
 └── references/
     ├── taskbook-template.md        # 任务书模板 + 验收标准写法对照表
-    └── examples.md                 # 实证/复现/质性 三种形态的最小示例
+    ├── examples.md                 # 实证/复现/质性 三种形态的最小示例
+    └── presets/                    # 内置任务书预设（基础能力）
+        ├── interpret.md            # 解读文献 → 精读笔记.md
+        ├── authors.md              # 学术圈探索 → 学者档案.md + works.bib
+        ├── paper2ppt.md            # 文献 → PPT → 汇报.pptx
+        └── reproduce.md            # 复现数据与代码 → 计划 + 数据方案 + src/
 ```
+
+## 内置任务书预设
+
+四份高频任务书已内置，拿到论文 PDF 就能直接用，也是改写成自己学科版本的起点：
+
+| 预设 | 产物 | 一句话说明 |
+| --- | --- | --- |
+| [interpret.md](skills/research-taskbook/references/presets/interpret.md) | 精读笔记.md | 八条结构化精读，含三类参考文献整理（主要引用 / 领域重要 / AI 补充待核实） |
+| [authors.md](skills/research-taskbook/references/presets/authors.md) | 学者档案.md + works.bib | 作者机构、方向、代表作；不可得信息标「待核实」 |
+| [paper2ppt.md](skills/research-taskbook/references/presets/paper2ppt.md) | 汇报.pptx | 中文组会汇报幻灯片，逐页演讲者备注，数字全部可溯源 |
+| [reproduce.md](skills/research-taskbook/references/presets/reproduce.md) | 复现计划 + 数据方案 + src/ | 复现准备任务书；缺失数据逐条标注，禁止编造 |
 
 ## 设计原则
 
