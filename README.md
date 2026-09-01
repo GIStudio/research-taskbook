@@ -24,31 +24,43 @@ research-taskbook 强制执行一次翻译：
 
 ## 安装
 
-把 `skills/research-taskbook/` 复制到你的 Agent 技能目录：
+### 方式一：只装主技能（写任务书 + 引用预设）
 
 ```bash
-# Qoder CLI / QoderWork
-cp -r skills/research-taskbook ~/.qoder/skills/
-
-# 通用 agents 目录（Claude Code、DeepSeek Harness 等）
-cp -r skills/research-taskbook ~/.agents/skills/
+cp -r skills/research-taskbook ~/.qoder/skills/    # Qoder CLI / QoderWork
+cp -r skills/research-taskbook ~/.agents/skills/   # 通用 agents 目录（Claude Code、DeepSeek Harness 等）
 ```
 
-之后直接说"帮我把这个想法写成任务书"即可触发。
+### 方式二：连四个执行技能一起装（推荐）
+
+四个预设任务书同时发布为**可独立触发的技能**，装上后对执行器说"解读这篇论文 / 查作者 / 转 PPT / 准备复现"即可直接触发：
+
+```bash
+cp -r skills/taskbook-interpret  skills/taskbook-authors \
+      skills/taskbook-slides     skills/taskbook-reproduce \
+      ~/.agents/skills/
+```
+
+已验证可被 Qoder CLI 与 DeepSeek Harness（dsh）自动发现。
 
 ## 文件结构
 
 ```
-skills/research-taskbook/
-├── SKILL.md                        # 工作流：澄清→形态判定→拆解→红线→输出
-└── references/
-    ├── taskbook-template.md        # 任务书模板 + 验收标准写法对照表
-    ├── examples.md                 # 实证/复现/质性 三种形态的最小示例
-    └── presets/                    # 内置任务书预设（基础能力）
-        ├── interpret.md            # 解读文献 → 精读笔记.md
-        ├── authors.md              # 学术圈探索 → 学者档案.md + works.bib
-        ├── paper2ppt.md            # 文献 → PPT → 汇报.pptx
-        └── reproduce.md            # 复现数据与代码 → 计划 + 数据方案 + src/
+skills/
+├── research-taskbook/              # 主技能：写任务书 + 引用预设
+│   ├── SKILL.md                    # 工作流：澄清→形态判定→拆解→红线→输出
+│   └── references/
+│       ├── taskbook-template.md    # 任务书模板 + 验收标准写法对照表
+│       ├── examples.md             # 实证/复现/质性 三种形态的最小示例
+│       └── presets/                # 内置任务书预设（基础能力）
+│           ├── interpret.md        # 解读文献 → 精读笔记.md
+│           ├── authors.md          # 学术圈探索 → 学者档案.md + works.bib
+│           ├── paper2ppt.md        # 文献 → PPT → 汇报.pptx
+│           └── reproduce.md        # 复现数据与代码 → 计划 + 数据方案 + src/
+├── taskbook-interpret/             # ↓ 四个可独立触发的执行技能
+├── taskbook-authors/
+├── taskbook-slides/
+└── taskbook-reproduce/
 ```
 
 ## 内置任务书预设
