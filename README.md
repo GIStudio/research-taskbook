@@ -22,26 +22,26 @@ research-taskbook 强制执行一次翻译：
 | 想把某类任务沉淀成可复用模板 | 选题价值判断（评审问题） |
 | 跨学科：实证 / 阐释 / 构建 / 复现 | 论文正文写作（研究者自己的工作） |
 
-## 安装
+## 按交付物选装
 
-### 方式一：只装主技能（写任务书 + 引用预设）
+| 任务 | 入口 | 交付物 |
+|---|---|---|
+| 模糊研究问题，需要给执行者一份规格 | `research-taskbook` | 任务书 |
+| 给出一篇论文，要求解释内容 | `taskbook-interpret` | 有证据出处的精读笔记 |
+| 核对该论文作者 | `taskbook-authors` | 学者档案与书目 |
+| 为一篇论文准备复现 | `taskbook-reproduce` | 图表清单、数据方案与代码脚手架 |
+| 要在组会讲解该论文 | `taskbook-slides` | 带讲者备注的论文汇报页 |
 
-```bash
-cp -r skills/research-taskbook ~/.qoder/skills/    # Qoder CLI / QoderWork
-cp -r skills/research-taskbook ~/.agents/skills/   # 通用 agents 目录（Claude Code、DeepSeek Harness 等）
+每个目录可独立使用。已安装 Metis 或其他受管的同名技能时，沿用该环境的规范源。给空缺入口安装本仓库版本，可任选上表一项并执行下面的命令。Qoder 可将目标根目录改为 `~/.qoder/skills`。
+
+```sh
+skill=taskbook-interpret
+target="$HOME/.agents/skills"
+mkdir -p "$target"
+if [ ! -e "$target/$skill" ] && [ ! -L "$target/$skill" ]; then
+  cp -R "skills/$skill" "$target/"
+fi
 ```
-
-### 方式二：连四个执行技能一起装（推荐）
-
-四个预设任务书同时发布为**可独立触发的技能**，装上后对执行器说"解读这篇论文 / 查作者 / 转 PPT / 准备复现"即可直接触发：
-
-```bash
-cp -r skills/taskbook-interpret  skills/taskbook-authors \
-      skills/taskbook-slides     skills/taskbook-reproduce \
-      ~/.agents/skills/
-```
-
-已验证可被 Qoder CLI 与 DeepSeek Harness（dsh）自动发现。
 
 ## 文件结构
 
